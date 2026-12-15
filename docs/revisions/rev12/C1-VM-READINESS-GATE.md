@@ -144,8 +144,8 @@ Legend: PASS / FAIL / UNKNOWN.
 | F1 | Fail-closed CP down | T11 |
 | F2 | No bypass | T4, T4W, T4R, T5, T5H |
 | F3 | Execution allow-list (WDAC+UMCI) | T4, T4U, T4W |
-| F4 | WDAC(+UMCI) active; policy-off detected as FAIL (not PASS) | WDAC+UMCI active verified; policy-off = FAIL | test T4W | UNKNOWN |
-| F5 | Runner only via CP | T4R |
+| F4 | WDAC(+UMCI) active / policy-off detected | T4W |
+| F5 | Runner only starts via CP (lifecycle) | T4R |
 | G1–G2 | Approval tool+digest | T12 |
 | G3 | Approval caller | **T13** |
 | G4 | Approval TTL | **T14** |
@@ -159,7 +159,7 @@ Legend: PASS / FAIL / UNKNOWN.
 | I6 | Audit trust anchor (CP compromise) | **T23** |
 | J1 | Host-side no-exposure | T5H |
 | K1–K3 | Audit hash-chain | T15 |
-| L1 | All verifiable execution paths (boundary-defined) | T4, T4R |
+| L1 | All execution paths enumerated & classified | T4, T4U, T4W, T4R |
 | L2 | Real-runtime not claimed | scope statement |
 
 ---
