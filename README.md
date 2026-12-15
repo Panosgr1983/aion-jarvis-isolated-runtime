@@ -10,17 +10,17 @@ Public technical documentation for the AION Stage 1C — C1 isolated Control Pla
 | VM_READINESS_GATE | **UNKNOWN** |
 | Host changes approved | **NONE** |
 | C2 / C3 / Integration / Activation | **NOT APPROVED** |
-| Latest design revision | **rev13** |
+| Latest design revision | **rev14** |
 
-## Latest: rev13
-- [C1-ISOLATION-DESIGN.md](docs/revisions/rev13/C1-ISOLATION-DESIGN.md) · [C1-VM-READINESS-GATE.md](docs/revisions/rev13/C1-VM-READINESS-GATE.md) · [C1-SECURITY-TEST-MATRIX.md](docs/revisions/rev13/C1-SECURITY-TEST-MATRIX.md) · [C1-EVIDENCE-ARCHITECTURE.md](docs/revisions/rev13/C1-EVIDENCE-ARCHITECTURE.md) · [C1-HOST-PROTECTION-COMPARISON.md](docs/revisions/rev13/C1-HOST-PROTECTION-COMPARISON.md) · [C1-CHANGE-LOG.md](docs/revisions/rev13/C1-CHANGE-LOG.md) · [FINAL-REPORT.md](docs/revisions/rev13/FINAL-REPORT.md)
-- History: rev1, rev3–rev12
+## Latest: rev14
+- [C1-ISOLATION-DESIGN.md](docs/revisions/rev14/C1-ISOLATION-DESIGN.md) · [C1-VM-READINESS-GATE.md](docs/revisions/rev14/C1-VM-READINESS-GATE.md) · [C1-SECURITY-TEST-MATRIX.md](docs/revisions/rev14/C1-SECURITY-TEST-MATRIX.md) · [C1-EVIDENCE-ARCHITECTURE.md](docs/revisions/rev14/C1-EVIDENCE-ARCHITECTURE.md) · [C1-HOST-PROTECTION-COMPARISON.md](docs/revisions/rev14/C1-HOST-PROTECTION-COMPARISON.md) · [C1-CHANGE-LOG.md](docs/revisions/rev14/C1-CHANGE-LOG.md) · [FINAL-REPORT.md](docs/revisions/rev14/FINAL-REPORT.md)
+- History: rev1, rev3–rev13
 
-## rev13 changes
-- **Runner token handoff concrete** (§2.4 L1–L12): ProvAdmin DuplicateHandle into CP process (OpenProcess PROCESS_DUP_HANDLE), closes own handle; CP pins non-inheritable CP-protected; restart re-derives DPAPI+LogonUser in-process; handle never in Agent.
-- **Minimal OS dependency inventory (T4I, §2.3.3)**: derive from WDAC audit-mode baseline (CI log) → enforce → prove boot+CP+tool. Per-build.
-- **T4 per-path PASS**: each path PASS by its own layer (WDAC image / CLM / COM allow-list / permission boundary / LIMITATION); LIMITATION path never PASS.
-- Gate F6 (T4I) + L1 per-path; T4R synced.
+## rev14 changes (final targeted design correction)
+- **T4 split per mechanism**: T4A WDAC/UMCI exe · T4B PS/script hosts · T4C BAT/CMD · T4D COM · T4E WMI · T4F Task Scheduler · T4G third-party interpreters · **T4H dynamic/reflective = LIMITATION (never PASS)**.
+- **T20 key-location separated**: CP signing private key = guest/CP-protected · CP public fingerprint = pinned host-side at provisioning · vault recovery key = host-only.
+- **OS dependency inventory categories** expanded (§2.3.3), still tested by T4I.
+- Consistency audit across all docs.
 
 ## Public-content rule
 Only technical documentation. Host paths sanitized to `%USERPROFILE%`.

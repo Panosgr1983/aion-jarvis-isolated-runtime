@@ -2,7 +2,8 @@
 
 | Revision | Contents |
 |---|---|
-| **rev13 (latest)** | Runner token handoff (DuplicateHandle), OS dependency inventory T4I, T4 per-path PASS |
+| **rev14 (latest)** | T4 per-mechanism (T4A–H), T20 key-location separated, OS inventory categories |
+| rev13 | Runner token handoff (DuplicateHandle), OS inventory T4I, T4 per-path PASS |
 | rev12 | WDAC A/B alternatives, script/COM classification, Runner token lifecycle |
 | rev11 | WDAC strict allow-list, Runner token chain, minimal OS list |
 | rev10 | Runner CreateProcessAsUser, WDAC policy, fingerprint trust, §4 fix |
