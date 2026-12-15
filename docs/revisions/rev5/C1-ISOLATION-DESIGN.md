@@ -162,4 +162,3 @@ C1 uses a **synthetic isolated test runtime** (no real OpenClaw/Jarvis artifacts
 Design only (rev 4). No host change. No VM, no Hyper-V, no ACL, no BitLocker.
 `C1 NOT STARTED · VM_READINESS_GATE: UNKNOWN · C2/C3/Integration/Activation: NOT APPROVED`.
 
-

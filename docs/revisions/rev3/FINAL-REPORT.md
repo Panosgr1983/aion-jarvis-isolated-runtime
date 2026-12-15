@@ -104,4 +104,3 @@ Test IDs are now **T1A, T1B, T2–T20 (incl. T5H)**. All T-number references rec
 **Completing this remediation is NOT execution authorization. No host change approved.**
 `C1 NOT STARTED · VM_READINESS_GATE: UNKNOWN · C2/C3/Integration/Activation: NOT APPROVED`
 
-

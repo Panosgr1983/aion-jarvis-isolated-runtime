@@ -89,4 +89,3 @@ Programmatic audit result: defined tests = 24 (T1A, T1B, T2–T20, T4P, T5H, T21
 **Completing this remediation is NOT execution authorization. No host change approved.**
 `C1 NOT STARTED · VM_READINESS_GATE: UNKNOWN · C2/C3/Integration/Activation: NOT APPROVED`
 
-

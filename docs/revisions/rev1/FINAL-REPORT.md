@@ -93,4 +93,3 @@ Any FAIL/UNKNOWN → C1 NOT PASSED → C2 NOT APPROVED.
 
 **Note:** completing this design is NOT execution authorization. No host change approved by this document.
 
-

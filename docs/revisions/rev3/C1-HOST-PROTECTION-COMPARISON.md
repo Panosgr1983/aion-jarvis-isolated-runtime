@@ -83,4 +83,3 @@ Option A = valid later broader hardening, NOT required for C1 now.
 
 **Neither applied.** `C1 NOT STARTED`.
 
-

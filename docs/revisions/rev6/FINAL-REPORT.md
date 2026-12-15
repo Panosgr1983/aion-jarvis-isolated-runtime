@@ -97,4 +97,3 @@ Programmatic cross-reference audit (rev 6): 27 defined tests (adds T4R); missing
 `C1 NOT STARTED · VM_READINESS_GATE: UNKNOWN · C2/C3/Integration/Activation: NOT APPROVED`
 
 
-

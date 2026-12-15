@@ -2,25 +2,14 @@
 
 | Revision | Contents |
 |---|---|
-| **rev7 (latest)** | 7 files — WDAC enforcement, runner-via-CP, evidence authenticity proof, repo consistency |
-| rev6 | 7 files (provenance model, reviewer, anchor, reboot split) |
-| rev5 | 6 files |
-| rev4 | 6 files |
-| rev3 | 6 files |
-| rev1 | 6 files (first design). rev2 was identical to rev1 → removed as duplicate. |
+| **rev8 (latest)** | WDAC+UMCI(0), CP-in-guest authenticity, runner token mechanism, doc consistency |
+| rev7 | WDAC primary, runner-via-CP, authenticity proof |
+| rev6 | provenance model, reviewer, anchor, reboot split |
+| rev5, rev4, rev3 | earlier |
+| rev1 | first design (rev2 removed — duplicate of rev1) |
 
-Core documents per revision:
-- `C1-ISOLATION-DESIGN.md`
-- `C1-VM-READINESS-GATE.md`
-- `C1-SECURITY-TEST-MATRIX.md`
-- `C1-EVIDENCE-ARCHITECTURE.md`
-- `C1-HOST-PROTECTION-COMPARISON.md`
-- `FINAL-REPORT.md`
-
-rev6+ add `C1-CHANGE-LOG.md`.
+Core documents per revision: C1-ISOLATION-DESIGN / C1-VM-READINESS-GATE / C1-SECURITY-TEST-MATRIX / C1-EVIDENCE-ARCHITECTURE / C1-HOST-PROTECTION-COMPARISON / FINAL-REPORT (+ C1-CHANGE-LOG from rev6).
 
 ## Status
 
 `C1 NOT STARTED · VM_READINESS_GATE: UNKNOWN · C2/C3/Integration/Activation: NOT APPROVED`
-
-
