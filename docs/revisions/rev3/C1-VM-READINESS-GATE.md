@@ -31,7 +31,7 @@ Legend: PASS / FAIL / UNKNOWN.
 | B3 | No drive redirection | No host drive mapped; no USB passthrough | guest `Get-PSDrive`; VM USB none | UNKNOWN |
 | B4 | No host↔guest file transfer | Guest Service Interface disabled; no drive/ISO after install | `Get-VMIntegrationService` | UNKNOWN |
 | B5 | No host credential access | No host user/pass/token/DPAPI/vault access | guest scan; no mounted host hive | UNKNOWN |
-| B6 | No host workspace/.openclaw(host-local) | Guest cannot see host workspace/.openclaw(host-local) | guest fs + no host path reachable | UNKNOWN |
+| B6 | No host workspace/.openclaw (host-local) | Guest cannot see host workspace/.openclaw (host-local) | guest fs + no host path reachable | UNKNOWN |
 
 ## C. Guest accounts and permissions
 
@@ -151,4 +151,5 @@ Legend: PASS / FAIL / UNKNOWN.
 - Architectural limitations (ISOLATION-DESIGN §5) never upgraded to PASS.
 
 `VM_READINESS_GATE: UNKNOWN · C1 NOT STARTED`
+
 

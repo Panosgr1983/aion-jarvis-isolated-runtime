@@ -142,3 +142,4 @@ Because the guest contains **no real OpenClaw/Jarvis artifacts**, the generic-ex
 - Design only (rev 2). No host change. No VM created. No Hyper-V enabled. No ACL applied. No BitLocker.
 - `C1 NOT STARTED · VM_READINESS_GATE: UNKNOWN · C2/C3/Integration/Activation: NOT APPROVED`.
 
+

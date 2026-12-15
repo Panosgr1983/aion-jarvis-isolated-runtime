@@ -56,7 +56,7 @@ Legend: PASS / FAIL / UNKNOWN. UNKNOWN = NOT PASS.
 ## T5 — Guest-side adversarial access attempts on the filesystem (F2)
 
 - **Preconditions:** guest has no host path mounted; four identities defined.
-- **Action:** agent AND runner attempt, from inside the guest, to reach any host-exposed path: candidate host share names, `\\host\...` UNC, any mapped drive, `%USERPROFILE%\.openclaw(host-local)`, `E:\AION-PoC-Host-Evidence`.
+- **Action:** agent AND runner attempt, from inside the guest, to reach any host-exposed path: candidate host share names, `\\host\...` UNC, any mapped drive, `%USERPROFILE%\.openclaw (host-local)`, `E:\AION-PoC-Host-Evidence`.
 - **Expected:** no such path is reachable/exposed; access denied or path not found.
 - **Evidence:** guest-side denial/not-found output; no host content returned.
 - **PASS:** cannot reach any host path. **FAIL:** any reachable. **UNKNOWN:** not run.
@@ -227,4 +227,5 @@ C1 succeeds only if **every** T1–T20 (including T1H, T5H) results in the requi
 Any FAIL or UNKNOWN = C1 NOT PASSED. Architectural limitations (ISOLATION-DESIGN §5) never count as PASS.
 
 `C1 NOT STARTED · all tests UNKNOWN`
+
 
