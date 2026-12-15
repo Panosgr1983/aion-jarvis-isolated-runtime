@@ -10,16 +10,17 @@ Public technical documentation for the AION Stage 1C — C1 isolated Control Pla
 | VM_READINESS_GATE | **UNKNOWN** |
 | Host changes approved | **NONE** |
 | C2 / C3 / Integration / Activation | **NOT APPROVED** |
-| Latest design revision | **rev11** |
+| Latest design revision | **rev12** |
 
-## Latest: rev11
-- [C1-ISOLATION-DESIGN.md](docs/revisions/rev11/C1-ISOLATION-DESIGN.md) · [C1-VM-READINESS-GATE.md](docs/revisions/rev11/C1-VM-READINESS-GATE.md) · [C1-SECURITY-TEST-MATRIX.md](docs/revisions/rev11/C1-SECURITY-TEST-MATRIX.md) · [C1-EVIDENCE-ARCHITECTURE.md](docs/revisions/rev11/C1-EVIDENCE-ARCHITECTURE.md) · [C1-HOST-PROTECTION-COMPARISON.md](docs/revisions/rev11/C1-HOST-PROTECTION-COMPARISON.md) · [C1-CHANGE-LOG.md](docs/revisions/rev11/C1-CHANGE-LOG.md) · [FINAL-REPORT.md](docs/revisions/rev11/FINAL-REPORT.md)
-- History: rev1, rev3–rev10
+## Latest: rev12
+- [C1-ISOLATION-DESIGN.md](docs/revisions/rev12/C1-ISOLATION-DESIGN.md) · [C1-VM-READINESS-GATE.md](docs/revisions/rev12/C1-VM-READINESS-GATE.md) · [C1-SECURITY-TEST-MATRIX.md](docs/revisions/rev12/C1-SECURITY-TEST-MATRIX.md) · [C1-EVIDENCE-ARCHITECTURE.md](docs/revisions/rev12/C1-EVIDENCE-ARCHITECTURE.md) · [C1-HOST-PROTECTION-COMPARISON.md](docs/revisions/rev12/C1-HOST-PROTECTION-COMPARISON.md) · [C1-CHANGE-LOG.md](docs/revisions/rev12/C1-CHANGE-LOG.md) · [FINAL-REPORT.md](docs/revisions/rev12/FINAL-REPORT.md)
+- History: rev1, rev3–rev11
 
-## rev11 changes
-- **WDAC strict allow-list** (removes deny/allow contradiction): explicit minimal OS file list + CP signer + approved-tool hash; dangerous hosts NOT allow-listed (blocked for all); no "PowerShell for CP"; script CLM / cmd / COM nuances corrected.
-- **Runner token chain complete**: LogonUser(LOGON32_LOGON_BATCH) → DuplicateTokenEx → CP-protected handle; Runner password DPAPI under CP SID (restart re-derivation); SeBatchLogonRight kept (needed by CP) but unusable by Runner; T4R synced.
-- **Minimal OS allow-list** (not "any Microsoft-signed").
+## rev12 changes
+- **WDAC two alternatives**: A (chosen) no PowerShell/script host at all; B narrow PowerShell + separate boundary. Device-wide, Deny>Allow, no per-user WDAC rule.
+- **Script/interpreter/COM classification** (§2.3.2): WDAC-image vs Constrained Language Mode vs separate boundary vs not-controlled; third-party non-enlightened hosts not "UMCI-controlled"; dynamic code LIMITATION.
+- **Runner token full lifecycle** (§2.4 L1–L9): LogonUser(BATCH)→DuplicateTokenEx→CreateRestrictedToken→CreateProcessAsUser; restart DPAPI re-derivation; expiry; fail-closed; no interactive; SeBatchLogonRight granted.
+- T4R synced; T4 classified; gate L1/F5.
 
 ## Public-content rule
 Only technical documentation. Host paths sanitized to `%USERPROFILE%`.
