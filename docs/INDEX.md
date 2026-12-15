@@ -2,7 +2,8 @@
 
 | Revision | Contents |
 |---|---|
-| **rev8 (latest)** | WDAC+UMCI(0), CP-in-guest authenticity, runner token mechanism, doc consistency |
+| **rev9 (latest)** | UMCI(0), authenticity contradiction resolved, runner permissions resolved, doc consistency |
+| rev8 | WDAC+UMCI, CP-in-guest authenticity, runner token, doc consistency |
 | rev7 | WDAC primary, runner-via-CP, authenticity proof |
 | rev6 | provenance model, reviewer, anchor, reboot split |
 | rev5, rev4, rev3 | earlier |
