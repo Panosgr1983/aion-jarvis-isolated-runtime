@@ -10,10 +10,10 @@ Public technical documentation for the AION Stage 1C — C1 isolated Control Pla
 | VM_READINESS_GATE | **UNKNOWN** |
 | Host changes approved | **NONE** |
 | C2 / C3 / Integration / Activation | **NOT APPROVED** |
-| Latest design revision | **rev14** |
+| Latest design revision | **rev15** |
 
-## Latest: rev14
-- [C1-ISOLATION-DESIGN.md](docs/revisions/rev14/C1-ISOLATION-DESIGN.md) · [C1-VM-READINESS-GATE.md](docs/revisions/rev14/C1-VM-READINESS-GATE.md) · [C1-SECURITY-TEST-MATRIX.md](docs/revisions/rev14/C1-SECURITY-TEST-MATRIX.md) · [C1-EVIDENCE-ARCHITECTURE.md](docs/revisions/rev14/C1-EVIDENCE-ARCHITECTURE.md) · [C1-HOST-PROTECTION-COMPARISON.md](docs/revisions/rev14/C1-HOST-PROTECTION-COMPARISON.md) · [C1-CHANGE-LOG.md](docs/revisions/rev14/C1-CHANGE-LOG.md) · [FINAL-REPORT.md](docs/revisions/rev14/FINAL-REPORT.md)
+## Latest: rev15
+- [C1-ISOLATION-DESIGN.md](docs/revisions/rev15/C1-ISOLATION-DESIGN.md) · [C1-VM-READINESS-GATE.md](docs/revisions/rev15/C1-VM-READINESS-GATE.md) · [C1-SECURITY-TEST-MATRIX.md](docs/revisions/rev15/C1-SECURITY-TEST-MATRIX.md) · [C1-EVIDENCE-ARCHITECTURE.md](docs/revisions/rev15/C1-EVIDENCE-ARCHITECTURE.md) · [C1-HOST-PROTECTION-COMPARISON.md](docs/revisions/rev15/C1-HOST-PROTECTION-COMPARISON.md) · [C1-CHANGE-LOG.md](docs/revisions/rev15/C1-CHANGE-LOG.md) · [FINAL-REPORT.md](docs/revisions/rev15/FINAL-REPORT.md)
 - History: rev1, rev3–rev13
 
 ## rev14 changes (final targeted design correction)
@@ -21,6 +21,16 @@ Public technical documentation for the AION Stage 1C — C1 isolated Control Pla
 - **T20 key-location separated**: CP signing private key = guest/CP-protected · CP public fingerprint = pinned host-side at provisioning · vault recovery key = host-only.
 - **OS dependency inventory categories** expanded (§2.3.3), still tested by T4I.
 - Consistency audit across all docs.
+
+## rev15 changes (targeted design corrections - design-only; findings NOT closed)
+
+- **1 DuplicateHandle / token handoff (CRITICAL):** API-correct - `DuplicateHandle` has no TokenType param; `DuplicateTokenEx(..., TokenPrimary, ...)` where a primary token is needed; **IPC step added** (handle value sent over a CP-SID-only authenticated named pipe; caller SID check; `GetTokenInformation` TokenUser/TokenType validation); required access rights (`CreateRestrictedToken` -> TOKEN_DUPLICATE; `GetTokenInformation` -> TOKEN_QUERY; `CreateProcessAsUser` -> TOKEN_QUERY | TOKEN_DUPLICATE | TOKEN_ASSIGN_PRIMARY); restricted-token handle keeps the source access rights -> rights preserved across L3/L5/L7; `TOKEN_ALL_ACCESS` removed as default.
+- **2 §2.3 consistency (HIGH):** COM/WMI no longer shown as UMCI-controlled; blanket "T4 (all user+kernel paths blocked)" removed; tests reference T4A-T4I per mechanism; COM = separate allow-list (T4D), WMI / Task Scheduler = permission boundary (T4E/T4F).
+- **3 OS allow-list rule level (HIGH):** explicit per-category WDAC rule level table (hash default; FilePublisher only with issuer+product+MinimumVersion); bare Microsoft-signer rule forbidden; observed-only = only audit-observed files; rule level recorded in T4I evidence.
+- **4 CP fingerprint enrollment (HIGH):** enrollment chain - keypair template / key-enrollment bundle placed out-of-band by ProvAdmin over a one-time CP-SID-only provisioning channel (removed before evidence capture); host pins the public half from that bundle, not guest self-report; no channel -> UNKNOWN/LIMITATION.
+- **5 T4B criterion (MEDIUM):** added **LIMITATION/OBSERVED** class for "host runs in CLM, action rejected" - never PASS; CLM != full host block.
+
+**Status: design-only. No finding CLOSED. C1 NOT STARTED - VM_READINESS_GATE: UNKNOWN - host changes NONE - C2/C3/Integration/Activation NOT APPROVED.**
 
 ## Public-content rule
 Only technical documentation. Host paths sanitized to `%USERPROFILE%`.
