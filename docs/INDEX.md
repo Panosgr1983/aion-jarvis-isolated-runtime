@@ -2,7 +2,8 @@
 
 | Revision | Contents |
 |---|---|
-| **rev15 (latest)** | rev15 targeted fixes (DuplicateHandle IPC + token rights, §2.3 consistency, T4I rule level, CP fingerprint enrollment, T4B LIMITATION class) |
+| **rev16 (latest)** | rev16 targeted fixes (IPC pipe ACL + impersonation, fingerprint challenge-response enrollment, explicit token access mask L6b, T20 key-location clarity) |
+| rev15 | rev15 targeted fixes (DuplicateHandle IPC + token rights, §2.3 consistency, T4I rule level, CP fingerprint enrollment, T4B LIMITATION class) |
 | rev14 | T4 per-mechanism (T4A–H), T20 key-location separated, OS inventory categories |
 | rev13 | Runner token handoff (DuplicateHandle), OS inventory T4I, T4 per-path PASS |
 | rev12 | WDAC A/B alternatives, script/COM classification, Runner token lifecycle |
